@@ -67,7 +67,7 @@ More specifically, the summary of changes in the new version of the paper is as 
     \item{Presented the optimality of the SLD in the MoM as a known result in the abstract, Introduction, Sec.~III and Conclusions, with references to the earlier literature (Referee 2)}
     \item{Made the claim of a ``practical route toward near-optimal metrology'' milder in the abstract and the Conclusions, noting that its NMR realization with more than a few spins needs further work (Referee 2)}
     \item{\todo{Added the motivation for the method of moments in Sec.~II.B (Referee 1)}}
-    \item{\todo{Discussed the validity range $\delta h \ll h$ and its dependence on $N$ (Referee 2)}}
+    \item{Stated the practical validity range $|h-h_0| \lesssim F_h(t)^{-1/2}$ of the SLD-based MoM and its dependence on $N$ and $t$ in Sec.~III.B (Referee 2)}
     \item{\todo{Added a variance analysis for the simplified observables (Referee 2)}}
     \item{\todo{Justified the cat-state spectrum with exponentially small gaps and bounded the off-block-diagonal part $L_{\rm off}$ (Referee 1)}}
     \item{\todo{Clarified the time scales and measurement windows in Table~I (Referee 1)}}
@@ -290,7 +290,18 @@ I believe this is important to understand quantitatively how precisely should $h
 This is especially important for the time crystal application where $h \to 0$ is assumed, making it unclear at what rate $\delta h$ should go to zero as well.
 }
 
-\todo{Quantify the decay of MoM$(h_0+\delta h)$ with $\delta h$ and its dependence on $N$ and $t$; Fig.~5 (MoM vs.\ $h$, plateau narrowing with $N$) may already contain this. Give the width of the plateau as a function of $N$ (and $t^*$), and add a sentence or a new figure.}
+We agree that the condition $|h-h_0|\ll h$ does not state the practical requirement.
+The symmetric logarithmic derivative is built at a reference value $h_0$ and equals the optimal observable only at that point.
+Because this point is a maximum of the method of moments, a finite mismatch $\delta h=h-h_0$ lowers it quadratically,
+\begin{equation*}
+    \frac{\mathrm{MoM}}{F_h} = 1 - c\,(\delta h)^2 F_h + \cdots.
+\end{equation*}
+A fixed fraction of the quantum Fisher information is therefore kept for $|h-h_0|\lesssim F_h(t)^{-1/2}$: $1/(Nt)$ on the GHZ plateau and $1/(\sqrt{N}\,t)$ in the early coherent-spin regime.
+This bound is independent of the ratio $\delta h/h$.
+In the time-crystal analysis the measured operators (parity, magnetization, and dressed parity--magnetization) do not depend on a calibration value.
+The amplitude that must lie in a narrowing window is the signal itself, $|h|\lesssim 1/(Nt^*)$, with $t^*$ bounded by the cat lifetime, as shown by the plateaus of Fig.~5.
+The expansion parameter used to relate the symmetric logarithmic derivative to the signal operator is taken to zero at fixed $h$ before the linear-response limit, and does not impose a further rate.
+We added this discussion to Sec.~III.B, after the linear expansion of $\langle\hat L_{h_0}\rangle$ (marked in red).
 
 \commentsep
 
