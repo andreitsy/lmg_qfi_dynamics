@@ -64,7 +64,7 @@ In the revised version, we have addressed all of their comments in full.\\
 More specifically, the summary of changes in the new version of the paper is as follows:
 % TODO: keep only what was actually done; this list follows the requested changes.
 \begin{itemize}
-    \item{\todo{Softened the claims on the optimality of the SLD in the abstract and main text, and referred to the earlier literature (Referee 2)}}
+    \item{Presented the optimality of the SLD in the MoM as a known result in the abstract, Introduction, Sec.~III and Conclusions, with references to the earlier literature (Referee 2)}
     \item{\todo{Rephrased the final sentence of the abstract on a ``practical route toward near-optimal metrology'' (Referee 2)}}
     \item{\todo{Added the motivation for the method of moments in Sec.~II.B (Referee 1)}}
     \item{\todo{Discussed the validity range $\delta h \ll h$ and its dependence on $N$ (Referee 2)}}
@@ -252,7 +252,23 @@ For instance, Ref.~42 presents an optimal estimator that contains $L_h$, and its
 I thus believe that the claim ``We first demonstrate that the SLD \ldots\ saturates the QFI bound'' in the abstract, and similar claims throughout, should be softened.
 }
 
-\todo{Ref.~[42] in v1 is L.~Pezz\`e \textit{et al.}, Rev.\ Mod.\ Phys.\ \textbf{90}, 035005 (2018). Acknowledge that the optimality of the SLD-based estimator is known; state what is new here (its explicit use as the MoM observable, and its structure and approximation in FTC sensors). Quote the revised abstract sentence and list the other places that were softened.}
+We thank the referee for this remark, and we agree.
+The local optimality of the SLD, and the fact that the SLD used as the observable of the MoM (error propagation) saturates the QFI bound, are known results of local quantum estimation theory.
+Ref.~[42] (L.~Pezz\`e \textit{et al.}, Rev.\ Mod.\ Phys.\ \textbf{90}, 035005 (2018)) and Ref.~[43] (M.~G.~A.~Paris, Int.\ J.\ Quantum Inf.\ \textbf{7}, 125 (2009)) give the locally optimal estimator $\hat O_{h_0} = h_0\,\mathbb{I} + \hat L_{h_0}/F_{h_0}$, whose expectation value reproduces Eq.~(16).
+The saturation of the QFI by the SLD in the error-propagation formula was also discussed by W.~Zhong \textit{et al.}, J.\ Phys.\ A \textbf{47}, 385304 (2014), F.~Fr\"owis \textit{et al.}, Phys.\ Rev.\ A \textbf{92}, 012102 (2015), and M.~Gessner \textit{et al.}, Phys.\ Rev.\ Lett.\ \textbf{122}, 090503 (2019).
+
+In the revised manuscript we present this as a known result and cite these works (Refs.~[31--35] of the revised version: Paris, Pezz\`e \textit{et al.}, Zhong \textit{et al.}, Fr\"owis \textit{et al.}\ and Gessner \textit{et al.}).
+The changes, all marked in red, are:
+\begin{enumerate}
+    \item Abstract: the sentence now reads ``We first recall the known result that the symmetric logarithmic derivative (SLD) operator, a Hermitian observable, once implemented in the MoM, locally saturates the QFI bound.''
+    \item Introduction: ``and show that the symmetric logarithmic derivative (SLD) operator saturates the theoretical QFI bound'' now reads ``and recall the known result that, when used as the measured observable in the MoM, the symmetric logarithmic derivative (SLD) operator saturates the theoretical QFI bound~[31--35].''
+    \item Beginning of Sec.~III: ``we show that the MoM can always achieve its maximum precision'' now reads ``we review the known result~[31--35] that the MoM can always achieve its maximum precision''.
+    \item Sec.~III.A: the derivation now opens by stating that the result is known~[31--35], and that it is recalled for completeness and to set the notation used in the rest of the paper.
+    \item After Eq.~(16): a new sentence states that, to leading order in $h-h_0$, Eq.~(16) is the expectation value of the locally optimal estimator of Paris and Pezz\`e \textit{et al.}, $\hat O_{h_0} = h_0\,\mathbb{I} + \hat L_{h_0}/F_{h_0}$, with $F_{h_0} = \langle \hat L_{h_0}^2\rangle$ the QFI at $h_0$.
+    \item Conclusions: ``we established a MoM protocol based on the SLD observable, and proved that it saturates the QFI bound'' now reads ``starting from the known result that the SLD observable saturates the QFI bound in the MoM~[31--35], we formulated the corresponding SLD-based MoM protocol.''
+\end{enumerate}
+
+The new results of the paper are the relation between the SLD and the Heisenberg signal operator in FTC sensors, the block-diagonal structure of the SLD in the cat-paired subspaces with exponentially small gaps, which reduces it to simple observables (bare magnetization, parity, dressed parity-magnetization), and the application of this protocol to a realistic NMR star-topology FTC sensor.
 
 \commentsep
 
