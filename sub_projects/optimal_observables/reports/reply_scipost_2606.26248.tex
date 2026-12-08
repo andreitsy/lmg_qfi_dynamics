@@ -1,0 +1,327 @@
+\documentclass[pre,showpacs,onecolumn,superscriptaddress]{revtex4-1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Reply to the referees -- SciPost Physics submission 2606.26248v1
+% "Optimal observables for quantum-enhanced sensing and applications in a Floquet time crystal sensor"
+% M. A. Manya, A. Tsypilnikov, F. Iemini
+%
+% Report #1: Anonymous (Referee 1), 2026-10-26 -- Ask for minor revision
+% Report #2: Anonymous (Referee 2), 2026-11-23 -- Ask for minor revision
+% Editorial Recommendation (2026-11-23): Ask for minor revision,
+%   "Please carefully address all comments contained in the reports."
+%
+% Referee text is quoted verbatim from the submission page (math retyped in LaTeX).
+% Equation/section/figure numbers in the quotes refer to v1 (optimal/arxiv_submission/main_arxiv_v1.tex).
+% Placeholders: \todo{...} (red). Remove every \todo before sending.
+%
+% SciPost workflow: each report gets its own reply on the submission page
+% ("Reply to this referee report"), and the resubmission form asks for a list of changes;
+% the cover letter list below can be reused for that field.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+
+\definecolor{coolblack}{rgb}{0.0, 0.18, 0.39}
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{coolblack}{#1}}
+\newcommand{\purple}[1]{\textcolor{purple}{#1}}
+
+\newcommand{\bra}[1]{\left\langle #1 \right|}
+\newcommand{\ket}[1]{\left| #1 \right\rangle}
+\newcommand{\braket}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\ketbra}[2]{\left|#1\middle\rangle\middle\langle#2\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\mean}[1]{\left\langle#1\right\rangle}
+\newcommand{\comm}[2]{\left[#1,#2\right]}
+\newcommand{\M}[1]{\mathcal{#1}}
+
+% Quoted referee comment: optional label, verbatim text (may contain several paragraphs).
+\newcommand{\refcomment}[2][]{%
+  \par\noindent{\color{coolblack}\textbf{Referee comment\if\relax\detokenize{#1}\relax\else\ (#1)\fi:}}
+  \begin{itemize}
+    \item {\color{coolblack}\itshape #2\par}
+  \end{itemize}}
+% Placeholder for our answer.
+\newcommand{\todo}[1]{\red{[TODO: #1]}}
+% Space between comment/answer pairs.
+\newcommand{\commentsep}{\par\vspace{30pt}}
+
+
+\begin{document}
+
+Dear Editor,\\
+
+We would like to thank you for handling our manuscript \textit{``Optimal observables for quantum-enhanced sensing and applications in a Floquet time crystal sensor''} (SciPost submission 2606.26248v1), and the referees for their careful reading and constructive comments.
+In the revised version, we have addressed all of their comments in full.\\
+
+More specifically, the summary of changes in the new version of the paper is as follows:
+% TODO: keep only what was actually done; this list follows the requested changes.
+\begin{itemize}
+    \item{\todo{Softened the claims on the optimality of the SLD in the abstract and main text, and referred to the earlier literature (Referee 2)}}
+    \item{\todo{Rephrased the final sentence of the abstract on a ``practical route toward near-optimal metrology'' (Referee 2)}}
+    \item{\todo{Added the motivation for the method of moments in Sec.~II.B (Referee 1)}}
+    \item{\todo{Discussed the validity range $\delta h \ll h$ and its dependence on $N$ (Referee 2)}}
+    \item{\todo{Added a variance analysis for the simplified observables (Referee 2)}}
+    \item{\todo{Justified the cat-state spectrum with exponentially small gaps and bounded the off-block-diagonal part $L_{\rm off}$ (Referee 1)}}
+    \item{\todo{Clarified the time scales and measurement windows in Table~I (Referee 1)}}
+    \item{\todo{Explained the MoM--QFI deviation for the CSS with $\theta=\pi/4$ in Fig.~3(c) (Referee 1)}}
+    \item{\todo{Added disorder-averaged results, or a justification of the single realization, in Sec.~V.B (Referee 2)}}
+    \item{Fixed typos and notation: a single symbol for the number of measurements, $M \le d_H/2$, panel labels in Sec.~V.B, caption of Fig.~5}
+\end{itemize}
+
+
+We hope that with these changes the manuscript will now be suitable for publication in SciPost Physics. \\
+In the following, we provide a detailed reply to all the referees' comments. All changes are highlighted in \todo{color} in the new version of the manuscript. \\
+
+Sincerely,\\
+
+Marco Antonio Manya, Andrei Tsypilnikov, and Fernando Iemini.
+
+\clearpage
+
+{\raggedright\huge\textbf{Response to the Referees' reports}\par}
+
+\vspace{10pt}
+
+In what follows, the Referees' comments are displayed after the label ``Referee comment:'' in italic and in blue, while our responses appear after them in plain text.
+Equation, section and figure numbers in the comments refer to the first version of the manuscript.\\
+
+\vspace{10pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   REFEREE 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\raggedright\Large\textbf{Referee 1 (Report \#1)}\par}
+
+\vspace{10pt}
+
+\refcomment[Report]{
+The authors provide a clear and comprehensive experimental protocol using NMR systems to perform quantum sensing of a small a.c.\ field using a Floquet Time Crystal and a set of easy to measure observables.
+The paper has a high potential to be the foundation for experimentals for follow-up work in the future.
+The language of the paper is generally clear and intelligible.
+The results obtained are justified by rigorous derivations and simulations.
+The paper requires some minor revisions, but otherwise fits the acceptance criteria for the journal.
+}
+
+We thank the referee for the careful reading of our manuscript and for the positive assessment of our work, in particular of the rigor of the derivations and of the NMR protocol.
+We address the points raised by the referee below.
+
+\commentsep
+
+\refcomment[Weakness 1]{
+The motivation for the Method of Moments (MoM) and their use in this particular system is not immediately clear.
+The authors present the MoM as a form of the ``signal to noise ratio'' in the system, and simplify the sensing protocol by using the first and the second moments of the SLD (estimated over several measurements) instead of the entire operator.
+While the mathematical proof is presented rigorously, a clearer motivation toward the construction of the MoM and its novelty in this system would help consolidate the point.
+A possible comparison between the structure of the SLD and the MoM for a few particle system would help strengthen the ``ease of measurement'' argument.
+}
+
+\todo{Motivation for the MoM (requires only the mean and variance of one observable) and what is new for FTC sensors. Optionally, a few-particle comparison of the SLD and the simple observables (e.g.\ $N=2$, or the single-spin model of Sec.~III / appendix). Point to the new text in Sec.~II.B. Same subject as Requested change~1.}
+
+\commentsep
+
+\refcomment[Weakness 2]{
+An important assumption for the simplification of the SLD, thereby leading to easy to measure observables, is the block diagonal decomposition of the SLD into paired cat subspaces with energy gaps decreasing exponentially in system size.
+The authors do not justify this rigorously.
+An important question that arises here is whether the algebra presented in Eq.~(26) to Eq.~(27) is a sufficient condition to guarantee the existence of the cat states with exponentially small gaps.
+While the authors reference Tsypilnikov, A.; et.al. Exact Analysis of Ac Sensors Based on Floquet Time Crystals. Phys. Rev. A 2026, 113 (2), 022620 (Sec. II and Appendix A), a rigorous proof of why the cat energy gaps are exponentially small while the other gaps are not still remains to be presented.
+}
+
+\todo{State what Eqs.~(26)--(27) guarantee and what they do not (a property of the FTC phase rather than of the algebra). Give references for the exponentially small $\pi$-pair splitting (perturbative/tunneling argument, e.g.\ LMG semiclassics, MBL-FTC literature) and numerical evidence of $\Delta_{i\bar i} \sim e^{-cN}$ versus $\Delta_{i,j\neq\bar i} = \mathcal{O}(1)$. Same subject as Requested changes~2 and~3.}
+
+\commentsep
+
+\refcomment[Weakness 3]{
+The authors plot the quantum Fisher information (QFI) as a function of system size $N$ for the GHZ and CSS initial states in Fig.~3.
+In both cases, there are optimal time windows for which the QFI saturates the Heisenberg limit.
+However, for the case of CSS state, the optimal measurement window is much smaller than the GHZ state.
+Further, the start of the ideal measurement window seems to grow exponentially in system size.
+According to table I, for a CSS initial state with the Parity operator as the observable, the start of measurement time is $\mathcal{O}(1)$, with no dependence on $\Delta_{i\bar{i}}$, but from the plot, it seems to grow as $\exp(N)$ which is $\mathcal{O}(1/\Delta_{i\bar{i}})$.
+The authors should provide some clarity on what $\mathcal{O}(1)$ means in the context of the timescales, and how the plots in Fig.~3(b) and (c) are consistent with the $\mathcal{O}(1)$ timescale.
+}
+
+\todo{The Table~I caption says $t \gtrsim O(1)$ is the transient needed for the block-diagonal structure, i.e.\ when the parity becomes the optimal observable, not when Heisenberg scaling sets in. Say this in the table and the text, and explain how the window in Fig.~3(b),(c) follows from $\Delta_{i\bar i}^{-1}$. Same subject as Requested change~4.}
+
+\commentsep
+
+\refcomment[Weakness 3, continued]{
+For Fig.~3~(c), the Heisenberg scaling window of the MoM occurs at much later times as opposed to the actual Fisher Information.
+}
+
+\todo{Explain the delay of the MoM relative to the QFI for $\theta=\pi/4$. Same subject as Requested change~5.}
+
+\commentsep
+
+\refcomment[Weakness 4]{
+While the idea of using MoM estimates and easy to measure observables in lieu of the SLD for an FTC sensor seems novel, the advantage of such a technique is not obvious from the paper.
+The GHZ initial state has high QFI for the large window at short evolution times but preparation of such an initial state is hard.
+The CSS state, on the other hand, is easy to prepare, but shows the Heisenberg scaling only in short windows after exponentially long evolution times.
+}
+
+\todo{Practical advantage: the simple observables saturate the QFI for each state, so an experiment can choose its trade-off between preparation cost and sensing window. Discuss the GHZ vs.\ CSS trade-off and point to the text added in the conclusions.}
+
+\commentsep
+
+{\raggedright\large\textbf{Requested changes}\par}
+
+\vspace{10pt}
+
+\refcomment[Requested change 1]{
+A clearer motivation toward the logic behind the construction of the MoM operator and its significance in the estimation of the SLD in Sec.~II.~B will strengthen its use case in the FTC sensor.
+}
+
+\todo{Refer to the reply to Weakness~1 and quote the new paragraph of Sec.~II.B.}
+
+\commentsep
+
+\refcomment[Requested change 2]{
+The authors should present a rigorous proof of the spectrum of the FTC, specifically a proof of the existence of cat states with exponentially decaying gaps, and thereby Eq.~(30).
+}
+
+\todo{Refer to the reply to Weakness~2. Eq.~(30) is \texttt{eq:hso-block-diagonal} in v1.}
+
+\commentsep
+
+\refcomment[Requested change 3]{
+A short analysis of the error incurred due to the block diagonal approximation, such as bound on the norm of $L_{\rm off}$ (Eq.~(41)), would be helpful.
+}
+
+\todo{Bound on $\norm{L_{\rm off}}$, e.g.\ from the off-pair response terms, which stay bounded in $t$ because their gaps are $\mathcal{O}(1)$, versus the cat-pair terms, which grow as $\mathcal{O}(Nt)$ up to $t \sim \Delta_{i\bar i}^{-1}$. Add it to the main text or as a new appendix.}
+
+\commentsep
+
+\refcomment[Requested change 4]{
+The time scales and the ideal measurement windows must be presented more clearly in Table~1.
+Specifically, there are two time scales: $\mathcal{O}(1/\Delta_{i\bar{i}})$ and $\mathcal{O}(1/\Delta_{i,j\neq\bar{i}})$.
+The authors should describe the scaling of these two timescales as a function of system size.
+}
+
+\todo{Add both time scales to Table~I and state their scaling with $N$: $\Delta_{i\bar i}^{-1} \sim e^{cN}$ and $\Delta_{i,j\neq\bar i}^{-1} = \mathcal{O}(1)$, independent of $N$. Refer to the reply to Weakness~3.}
+
+\commentsep
+
+\refcomment[Requested change 5]{
+The authors should explain the source of the large deviation between the MoM and the QFI for the cat state with $\theta = \pi/4$ (Fig.~3(c)).
+}
+
+\todo{Fig.~3(c) shows the CSS with $\theta=\pi/4$, $\phi=0$ (the referee calls it a cat state). Explain the deviation, e.g.\ the parity is optimal only within part of the block-diagonal structure for $\theta \neq 0$, or the variance contribution. Add the explanation to the Fig.~3 discussion.}
+
+\commentsep
+
+\refcomment[Requested change 6]{
+The authors should fix the grammatical error in caption of Fig.~5 -- possibly missing word in ``\ldots we consider the at a fixed\ldots'' line.
+}
+
+We thank the referee for spotting this. The caption now reads ``\todo{\ldots We consider the MoM estimator at a fixed time \ldots}''.
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   REFEREE 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\raggedright\Large\textbf{Referee 2 (Report \#2)}\par}
+
+\vspace{10pt}
+
+\refcomment[Report]{
+The work investigates the identification of optimal observables for quantum sensing and the possibility to approximate them in real implementations.
+The problem is timely, as the quantum Cramer-Rao bound itself does not automatically provide the optimal protocol that saturates it.
+As a consequence, developing methods for approximating near-optimal metrological measurements is an interesting and important task.
+
+The manuscript is very well written and easy to follow throughout most of its discussion.
+The idea of approximating the SLD as the optimal operator can potentially stimulate significant further work across multiple models, and thus I believe the work meets the standards of SciPost Physics.
+Before recommending it for publication, however, I believe the Authors should clarify some aspects and address the comments mentioned above.
+}
+
+We thank the referee for the careful reading of our manuscript, for finding it well written, and for recognizing that approximating the SLD may stimulate further work across multiple models.
+We address the points raised by the referee below.
+
+\commentsep
+
+\refcomment[Weakness 1]{
+That the optimality of the symmetric logarithmic derivative (SLD) is presented as a key result, but I believe this was actually already known in the literature.
+For instance, Ref.~42 presents an optimal estimator that contains $L_h$, and its expectation value reproduces Eq.~16.
+I thus believe that the claim ``We first demonstrate that the SLD \ldots\ saturates the QFI bound'' in the abstract, and similar claims throughout, should be softened.
+}
+
+\todo{Ref.~[42] in v1 is L.~Pezz\`e \textit{et al.}, Rev.\ Mod.\ Phys.\ \textbf{90}, 035005 (2018). Acknowledge that the optimality of the SLD-based estimator is known; state what is new here (its explicit use as the MoM observable, and its structure and approximation in FTC sensors). Quote the revised abstract sentence and list the other places that were softened.}
+
+\commentsep
+
+\refcomment[Weakness 1, continued]{
+There is a second overclaim in the abstract.
+The Authors mention that their results ``establish a practical route toward near-optimal metrology in FTC sensors'', but this appears to clash with the statement that the optimal time window is inaccessible for realistic molecules with $N>2$.
+I believe that the claim should be milder, considering that further work appears to be needed.
+}
+
+\todo{Agree, and quote the revised sentence of the abstract (e.g.\ ``\ldots provide a route toward \ldots'').}
+
+\commentsep
+
+\refcomment[Weakness 2]{
+The Authors should clarify better what $\delta h \ll h$ means in practical terms.
+While MoM is equal to the QFI at $h = h_0$, how does it decay if $\delta h$ is finite, depending on the other parameters of the problem (e.g., $N$)?
+I believe this is important to understand quantitatively how precisely should $h_0$ match $h$ to achieve a given sensing precision.
+This is especially important for the time crystal application where $h \to 0$ is assumed, making it unclear at what rate $\delta h$ should go to zero as well.
+}
+
+\todo{Quantify the decay of MoM$(h_0+\delta h)$ with $\delta h$ and its dependence on $N$ and $t$; Fig.~5 (MoM vs.\ $h$, plateau narrowing with $N$) may already contain this. Give the width of the plateau as a function of $N$ (and $t^*$), and add a sentence or a new figure.}
+
+\commentsep
+
+\refcomment[Weakness 3]{
+The discussion on what operators approximate the SLD based on their overlap with specific observables (Eq.~45) is reasonable, but lacks a variance analysis that was previously claimed to be important.
+That equation provides the numerator of the MoM, but not the variance appearing in the denominator of Eq.~8, representing noise in a signal-to-noise ratio.
+In order to argue whether approximating $L_h$ with a simpler operator preserves close-to-optimal performance, the Authors should also address how fluctuations change.
+Importantly, the previously discarded off-diagonal contributions could play a role here.
+}
+
+\todo{Variance $\mathrm{var}(\hat O)$ of the approximate observables, e.g.\ from Fig.~4(c),(d) and Fig.~5(c),(f) (var of order 1 for CSS, growing with $N$ for GHZ). Discuss the role of the off-diagonal contributions in the denominator of Eq.~(8), and add text after Eq.~(45).}
+
+\commentsep
+
+{\raggedright\large\textbf{Requested changes}\par}
+
+\vspace{10pt}
+
+\refcomment[Requested change 1]{
+The number of measurements is denoted by $\nu$ and $k$, please pick a single one.
+}
+
+We thank the referee for noticing this inconsistency. We now use \todo{$\nu$} throughout the manuscript to denote the number of measurements.
+
+\commentsep
+
+\refcomment[Requested change 2]{
+Above Eq.~30, I think there should be $M \leq d_H/2$, as $M$ is the number of pairs of states.
+}
+
+We agree with the referee and have corrected the inequality to $M \le d_H/2$.
+
+\commentsep
+
+\refcomment[Requested change 3]{
+In Section VB, the Authors say they present a single disorder realization, representative of the others.
+Why?
+Please show disorder-averaged results, or justify the claim of representativeness.
+}
+
+\todo{Disorder-averaged results (number of realizations, mean and spread), or a justification (e.g.\ self-averaging, small sample-to-sample fluctuations). Point to the new figure or text.}
+
+\commentsep
+
+\refcomment[Requested change 4]{
+In the last paragraph of Section VB, where the Authors say ``is the same as panel (a) and (b)'', I believe they refer to panel (d) instead of (b).
+}
+
+We thank the referee for spotting this. The sentence now reads ``is the same as in panels (a) and (d)''.
+
+\end{document}
