@@ -7,7 +7,7 @@ name = "lmg_qfi"
 version = "0.1.0"
 description = "QFI dynamics in LMG Model"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "mpmath",
     "numpy",
@@ -15,8 +15,8 @@ dependencies = [
     "pandas",
     "scipy",
     "sympy",
-    "quspin>=1.0.0",
-    "scipy-stubs~=1.17.0",
+    "quspin>=1.0.1",
+    "scipy-stubs~=1.18.0",
 ]
 
 [project.optional-dependencies]
@@ -29,9 +29,6 @@ dev = [
 qiskit = [
     "qiskit",
     "qiskit-ibm-runtime",
-]
-quspin = [
-    "quspin",
 ]
 
 [tool.hatch.build.targets.wheel]

@@ -44,12 +44,10 @@ but runs ~800–1000× faster at double precision (dps=15).
 
 ### Installation
 
-QuSpin is an optional dependency:
+QuSpin is included as a default dependency and is installed automatically with `uv sync`:
 
 ```bash
-uv sync --extra quspin
-# or add it directly
-uv add quspin
+uv sync
 ```
 
 ### Running from the command line
